@@ -1,0 +1,56 @@
+:root{
+  --bg:#0c0e0d; --panel:#121513; --panel2:#171b18; --line:#262c27;
+  --text:#d7ddd4; --muted:#8a948a; --accent:#9ece6a; --accent2:#e0af68;
+  --danger:#f7768e; --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.brand{font-family:var(--mono);font-weight:700;letter-spacing:.02em}
+.prompt{color:var(--accent)}
+.topbar-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:12px;border:1px solid var(--accent);color:var(--accent);
+  padding:2px 8px;border-radius:3px}
+main{max-width:1180px;margin:0 auto;padding:8px 20px 40px}
+section{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:18px;margin-top:18px}
+h2{font-family:var(--mono);font-size:14px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 14px}
+h2::before{content:"// ";color:var(--accent)}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+label.check{flex-direction:row;align-items:center;gap:8px}
+input,select,textarea{background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  border-radius:4px;padding:8px 10px;font:inherit;font-size:14px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:4px;
+  padding:8px 14px;font-family:var(--mono);font-size:13px;cursor:pointer}
+button:hover{background:var(--accent);color:#0c0e0d}
+button.danger{border-color:var(--danger);color:var(--danger);padding:4px 10px}
+button.danger:hover{background:var(--danger);color:#0c0e0d}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+form .wide{flex:1 1 100%}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.stat{border:1px solid var(--line);background:var(--panel2);border-radius:4px;padding:12px}
+.stat .v{font-family:var(--mono);font-size:22px;color:var(--text)}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.hint{color:var(--muted);font-size:13px}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+figure{margin:0}
+figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:6px}
+.chart{border:1px solid var(--line);background:var(--panel2);border-radius:4px;padding:10px;min-height:120px}
+.chart svg{width:100%;height:auto;display:block}
+.bar-row{display:grid;grid-template-columns:minmax(110px,1.2fr) 2fr auto;gap:8px;align-items:center;
+  font-family:var(--mono);font-size:12px;padding:3px 0}
+.bar-track{background:var(--line);height:10px;border-radius:2px;overflow:hidden}
+.bar-fill{background:var(--accent);height:100%}
+.bar-fill.amber{background:var(--accent2)}
+.meta-line{font-family:var(--mono);font-size:13px;color:var(--accent2);margin:12px 0;white-space:pre-wrap;word-break:break-all}
+#tester-output{background:#080a09;border:1px solid var(--line);border-radius:4px;padding:14px;
+  min-height:90px;white-space:pre-wrap;font-family:var(--mono);font-size:13.5px}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:12.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+td.hit{color:var(--accent)} td.err{color:var(--danger)}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-family:var(--mono);font-size:12px}
+#routing-view{font-family:var(--mono);font-size:13px;white-space:pre-wrap}
+@media (max-width:640px){main{padding:4px 12px 30px}section{padding:14px}.admin-token input{width:110px}}

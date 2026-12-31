@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unified-llm-gateway — console</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="prompt" aria-hidden="true">&gt;_</span> unified-llm-gateway</div>
+  <div class="topbar-right">
+    <span id="mode-badge" class="badge">…</span>
+    <label class="admin-token">admin token
+      <input id="admin-token" type="password" value="admin-demo" autocomplete="off" aria-label="Admin token">
+    </label>
+    <button id="refresh" type="button">refresh</button>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="h-stats">
+    <h2 id="h-stats">overview</h2>
+    <div id="stat-grid" class="stat-grid" role="status" aria-live="polite"></div>
+    <p class="hint" id="seed-note"></p>
+    <button id="seed-btn" type="button">seed demo data</button>
+    <button id="clear-cache-btn" type="button">clear semantic cache</button>
+  </section>
+
+  <section aria-labelledby="h-charts">
+    <h2 id="h-charts">traffic</h2>
+    <div class="chart-grid">
+      <figure><figcaption>cost / day (USD)</figcaption><div id="chart-cost" class="chart"></div></figure>
+      <figure><figcaption>avg TTFT / day (ms)</figcaption><div id="chart-ttft" class="chart"></div></figure>
+      <figure><figcaption>avg tokens/sec / day</figcaption><div id="chart-tps" class="chart"></div></figure>
+      <figure><figcaption>cache hit rate</figcaption><div id="chart-cache" class="chart"></div></figure>
+      <figure><figcaption>cost by key</figcaption><div id="chart-bykey" class="chart"></div></figure>
+      <figure><figcaption>cost by project</figcaption><div id="chart-byproject" class="chart"></div></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tester">
+    <h2 id="h-tester">live request tester</h2>
+    <form id="tester-form">
+      <label>virtual key (plaintext, shown once at creation)
+        <input id="tester-key" type="text" placeholder="vk_…" autocomplete="off" required>
+      </label>
+      <label>model
+        <select id="tester-model">
+          <option value="auto">auto (heuristic routing)</option>
+          <option value="fast">fast</option>
+          <option value="smart">smart</option>
+          <option value="mock-fast">mock-fast</option>
+          <option value="mock-smart">mock-smart</option>
+          <option value="mock-fail">mock-fail (tests fallback)</option>
+        </select>
+      </label>
+      <label>project tag <input id="tester-project" type="text" value="dashboard-tester"></label>
+      <label class="wide">prompt
+        <textarea id="tester-prompt" rows="3" required>Explain what a token bucket rate limiter does, briefly.</textarea>
+      </label>
+      <label class="check"><input id="tester-stream" type="checkbox" checked> stream (SSE)</label>
+      <button type="submit" id="tester-send">send request</button>
+    </form>
+    <div id="tester-meta" class="meta-line" aria-live="polite"></div>
+    <pre id="tester-output" aria-live="polite" aria-label="Model output"></pre>
+  </section>
+
+  <section aria-labelledby="h-keys">
+    <h2 id="h-keys">virtual keys</h2>
+    <form id="key-form">
+      <label>name <input id="key-name" type="text" required placeholder="web-app"></label>
+      <label>spend limit USD (blank = none) <input id="key-spend" type="number" min="0" step="0.01" placeholder="5.00"></label>
+      <label>RPM <input id="key-rpm" type="number" min="1" value="60" required></label>
+      <button type="submit">create key</button>
+    </form>
+    <div id="key-created" class="meta-line" aria-live="polite"></div>
+    <div class="table-wrap"><table id="keys-table">
+      <thead><tr><th>name</th><th>prefix</th><th>spent / limit</th><th>RPM</th><th>created</th><th>status</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-routing">
+    <h2 id="h-routing">routing rules</h2>
+    <div id="routing-view"></div>
+  </section>
+
+  <section aria-labelledby="h-recent">
+    <h2 id="h-recent">recent requests</h2>
+    <div class="table-wrap"><table id="recent-table">
+      <thead><tr><th>time</th><th>key</th><th>project</th><th>requested → routed</th><th>tokens p/c</th><th>cost</th><th>TTFT</th><th>tok/s</th><th>cache</th><th>status</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+</main>
+<footer>zero-dependency Node · mock demo mode unless OPENAI_API_KEY is set · seed rows are synthetic and labelled</footer>
+<script src="/app.js"></script>
+</body>
+</html>
