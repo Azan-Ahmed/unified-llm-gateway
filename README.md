@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Azan-Ahmed/unified-llm-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/Azan-Ahmed/unified-llm-gateway/actions/workflows/ci.yml)
 
-**Live demo:** _deploying — link coming soon_
+**Live demo:** https://unified-llm-gateway-yenr.onrender.com _(free tier — first load may take ~50s to wake)_
 
 One OpenAI-compatible endpoint in front of your LLM providers — with per-consumer
 **virtual API keys** (spend limits + RPM rate limits), **heuristic model routing**
