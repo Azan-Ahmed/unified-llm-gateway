@@ -1,0 +1,17 @@
+{
+  "author": "Tafsirul Ahmed Azan",
+  "description": "OpenAI-compatible LLM gateway: virtual keys, spend/RPM limits, heuristic routing, semantic cache, cost analytics. Zero dependencies.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "main": "server.js",
+  "name": "unified-llm-gateway",
+  "scripts": {
+    "seed": "node scripts/seed.js",
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "type": "commonjs",
+  "version": "1.0.0"
+}
