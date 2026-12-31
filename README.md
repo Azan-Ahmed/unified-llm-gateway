@@ -1,5 +1,9 @@
 # unified-llm-gateway
 
+[![CI](https://github.com/Azan-Ahmed/unified-llm-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/Azan-Ahmed/unified-llm-gateway/actions/workflows/ci.yml)
+
+**Live demo:** _deploying — link coming soon_
+
 One OpenAI-compatible endpoint in front of your LLM providers — with per-consumer
 **virtual API keys** (spend limits + RPM rate limits), **heuristic model routing**
 with fallback, a **semantic cache**, and **cost/latency analytics** in a built-in
@@ -20,6 +24,8 @@ real local model** (Qwen2.5-0.5B via llama.cpp) plus real Redis and Postgres
 servers, all in user space — see [Verification](#verification-alternative-paths-actually-run)
 and [`verify/`](verify/). It has **not** been run against a hosted provider
 (no key was available); the remaining gap is listed there too.
+
+![Dashboard: overview stats and cost/TTFT/tokens-per-sec charts over seeded demo data](docs/screenshot.png)
 
 ## Quickstart (exactly what was run to verify this build)
 
@@ -227,9 +233,11 @@ the shared Redis bucket.
 
 ## Screenshots
 
-_Placeholder — add dashboard screenshots here (`docs/screenshots/`)._
+![Dashboard screenshot](docs/screenshot.png)
+
 The dashboard is a dark infra-console UI: overview stats, cost/TTFT/TPS charts,
 cache hit rate, cost by key/project, live tester, key management, routing rules.
+(Screenshot shows seeded synthetic demo data, labelled as such in the UI.)
 
 ## Research
 
