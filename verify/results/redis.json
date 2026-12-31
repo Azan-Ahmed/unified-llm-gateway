@@ -1,0 +1,133 @@
+{
+  "ranAt": "2026-12-31T04:58:24.476Z",
+  "checks": [
+    {
+      "name": "real Redis server responding",
+      "ok": true,
+      "detail": "redis_version=8.12.2"
+    },
+    {
+      "name": "burst: first 5 allowed, remaining decrements",
+      "ok": true,
+      "detail": "[4,3,2,1,0,0]"
+    },
+    {
+      "name": "burst: 6th denied with retry-after in (0, 12000]ms",
+      "ok": true,
+      "detail": "11999ms"
+    },
+    {
+      "name": "bucket hash stored in Redis (tokens + last_ms)",
+      "ok": true,
+      "detail": "{\"tokens\":\"8.333333333343518e-5\",\"last_ms\":\"1798693105368\"}"
+    },
+    {
+      "name": "different key has its own bucket",
+      "ok": true
+    },
+    {
+      "name": "Lua atomicity: exactly capacity-many of 30 parallel consumes allowed",
+      "ok": true,
+      "detail": "10/30 allowed"
+    },
+    {
+      "name": "two limiter instances share one Redis bucket",
+      "ok": true,
+      "detail": "10/20 allowed"
+    },
+    {
+      "name": "refill: drained bucket denies, then allows after ~1s at 60 RPM",
+      "ok": true,
+      "detail": "retryAfter=998ms"
+    },
+    {
+      "name": "adapter EVAL latency measured",
+      "ok": true,
+      "detail": "avg 0.06ms p95 0.16ms"
+    },
+    {
+      "name": "gateway health reports redis rate limiter",
+      "ok": true,
+      "detail": "{\"status\":\"ok\",\"mode\":\"mock-demo\",\"rate_limiter\":\"redis\",\"uptime_s\":0}"
+    },
+    {
+      "name": "gateway enforces RPM=3 via Redis (200,200,200,429)",
+      "ok": true,
+      "detail": "200,200,200,429"
+    },
+    {
+      "name": "limit survives gateway restart (bucket lives in Redis, refill is 1/20s)",
+      "ok": true,
+      "detail": "status 429"
+    }
+  ],
+  "binarySource": "locally built from official redis-stable.tar.gz (REDISMS_SYSTEM_BINARY)",
+  "serverStartMs": 43,
+  "redisUrl": "redis://127.0.0.1:40591",
+  "redisVersion": "8.12.2",
+  "burst": [
+    {
+      "allowed": true,
+      "remaining": 4,
+      "retryAfterMs": 0
+    },
+    {
+      "allowed": true,
+      "remaining": 3,
+      "retryAfterMs": 0
+    },
+    {
+      "allowed": true,
+      "remaining": 2,
+      "retryAfterMs": 0
+    },
+    {
+      "allowed": true,
+      "remaining": 1,
+      "retryAfterMs": 0
+    },
+    {
+      "allowed": true,
+      "remaining": 0,
+      "retryAfterMs": 0
+    },
+    {
+      "allowed": false,
+      "remaining": 0,
+      "retryAfterMs": 11999
+    }
+  ],
+  "bucketHash": {
+    "tokens": "8.333333333343518e-5",
+    "last_ms": "1798693105368"
+  },
+  "concurrency": {
+    "attempts": 30,
+    "capacity": 10,
+    "allowed": 10
+  },
+  "twoReplicas": {
+    "attempts": 20,
+    "capacity": 10,
+    "allowed": 10
+  },
+  "refill": {
+    "deniedRetryAfterMs": 998,
+    "allowedAfter1150ms": true
+  },
+  "adapterLatencyMs": {
+    "avg": 0.06,
+    "p50": 0.04,
+    "p95": 0.16,
+    "max": 0.36
+  },
+  "gatewayStatuses": [
+    200,
+    200,
+    200,
+    429
+  ],
+  "statusAfterGatewayRestart": 429,
+  "passed": 12,
+  "failed": 0
+}

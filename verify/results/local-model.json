@@ -1,0 +1,232 @@
+{
+  "ranAt": "2026-12-31T04:57:45.817Z",
+  "model": "Qwen2.5-0.5B-Instruct (GGUF Q4_K_M) via llama.cpp llama-server b13848, CPU",
+  "modelFileBytes": 491400032,
+  "host": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpus": 4,
+    "totalMemMb": 7998,
+    "node": "v24.22.1"
+  },
+  "checks": [
+    {
+      "name": "direct upstream completion works (warmup)",
+      "ok": true
+    },
+    {
+      "name": "upstream /v1/models responds",
+      "ok": true,
+      "detail": "[\"/home/hatch/workspace/github-apps-advanced/unified-llm-gateway/verify/models/qwen2.5-0.5b-instruct-q4_k_m.gguf\"]"
+    },
+    {
+      "name": "gateway in real-provider mode",
+      "ok": true,
+      "detail": "{\"status\":\"ok\",\"mode\":\"real-provider\",\"rate_limiter\":\"memory\",\"uptime_s\":0}"
+    },
+    {
+      "name": "virtual key created",
+      "ok": true
+    },
+    {
+      "name": "streaming 200 via real adapter",
+      "ok": true
+    },
+    {
+      "name": "auto routed simple prompt to fast model",
+      "ok": true,
+      "detail": "qwen2.5-0.5b-instruct"
+    },
+    {
+      "name": "first request is a cache MISS",
+      "ok": true
+    },
+    {
+      "name": "real streamed content received",
+      "ok": true,
+      "detail": "50 chunks, 289 chars"
+    },
+    {
+      "name": "real usage reported in final SSE chunk",
+      "ok": true,
+      "detail": "{\"completion_tokens\":51,\"prompt_tokens\":40,\"total_tokens\":91,\"prompt_tokens_details\":{\"cached_tokens\":24}}"
+    },
+    {
+      "name": "TTFT measured",
+      "ok": true,
+      "detail": "223ms TTFT, 2533ms total, 22.1 tok/s"
+    },
+    {
+      "name": "cost computed from real usage matches price table",
+      "ok": true,
+      "detail": "gateway $0.0000366 vs recomputed $0.0000366"
+    },
+    {
+      "name": "repeat is a cache HIT",
+      "ok": true,
+      "detail": "similarity 1.0000"
+    },
+    {
+      "name": "cache hit costs $0",
+      "ok": true
+    },
+    {
+      "name": "cache hit replays identical content",
+      "ok": true
+    },
+    {
+      "name": "cache hit is much faster than generation",
+      "ok": true,
+      "detail": "6ms vs 2533ms"
+    },
+    {
+      "name": "non-streaming 200 via real adapter",
+      "ok": true
+    },
+    {
+      "name": "auto routed complex prompt to smart model",
+      "ok": true,
+      "detail": "qwen2.5-0.5b-instruct-smart score=4 signals=[\"code_keywords\",\"reasoning_keywords\"]"
+    },
+    {
+      "name": "non-streaming real usage + content",
+      "ok": true,
+      "detail": "{\"completion_tokens\":96,\"prompt_tokens\":61,\"total_tokens\":157,\"prompt_tokens_details\":{\"cached_tokens\":24}}"
+    },
+    {
+      "name": "analytics logged real requests",
+      "ok": true,
+      "detail": "{\"requests\":4,\"successful\":4,\"errors\":0,\"totalCostUsd\":0.001172,\"cacheHitRate\":0.25,\"cacheHits\":1,\"avgTtftMs\":1287,\"avgTokensPerSec\":20.8,\"promptTokens\":181,\"completionTokens\":226,\"seedRequests\":0}"
+    },
+    {
+      "name": "analytics recorded cache hit + real tokens",
+      "ok": true
+    }
+  ],
+  "modelLoadMs": 13794,
+  "modelSpawnToHealthyMs": 13801,
+  "loadAvgAtStart": [
+    0.47,
+    1.93,
+    1.38
+  ],
+  "warmup": {
+    "totalMs": 13608,
+    "usage": {
+      "completion_tokens": 8,
+      "prompt_tokens": 32,
+      "total_tokens": 40,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "note": "direct-to-upstream cold first generation (mmap page-in); gateway measurements below are warm"
+  },
+  "upstreamModels": [
+    "/home/hatch/workspace/github-apps-advanced/unified-llm-gateway/verify/models/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+  ],
+  "streaming": {
+    "prompt": "What is a token bucket? Answer in two sentences.",
+    "status": 200,
+    "content": "A token bucket is a data structure used in distributed systems to manage a limited amount of data that can be shared among multiple processes or nodes. It allows for efficient data distribution and management, especially in scenarios where data is shared among multiple users or processes.",
+    "chunks": 50,
+    "ttftMs": 223,
+    "totalMs": 2533,
+    "usage": {
+      "completion_tokens": 51,
+      "prompt_tokens": 40,
+      "total_tokens": 91,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      }
+    },
+    "gateway": {
+      "request_id": "req_ec179d0b111c4b76",
+      "cache": "miss",
+      "requested_model": "auto",
+      "routed_model": "qwen2.5-0.5b-instruct",
+      "routing_tier": "fast",
+      "routing_score": 0,
+      "routing_signals": [],
+      "fallback_used": false,
+      "cost_usd": 0.0000366
+    },
+    "tokensPerSec": 22.1,
+    "routedModel": "qwen2.5-0.5b-instruct",
+    "cache": "MISS",
+    "expectedCostUsd": 0.0000366
+  },
+  "cacheRepeat": {
+    "ttftMs": 6,
+    "totalMs": 6,
+    "cache": "HIT",
+    "similarity": "1.0000",
+    "gateway": {
+      "cache": "hit",
+      "similarity": 1,
+      "routed_model": "qwen2.5-0.5b-instruct",
+      "cost_usd": 0,
+      "request_id": "req_7c2a8c7a541cb983"
+    }
+  },
+  "cacheParaphrase": {
+    "prompt": "In two sentences, what does a token bucket do?",
+    "cache": "MISS",
+    "similarity": "0.6875",
+    "totalMs": 1482,
+    "note": "genuine paraphrase; TF-IDF bag-of-words similarity is expected to fall short of the 0.85 threshold — recorded, not asserted"
+  },
+  "nonStreaming": {
+    "prompt": "Explain why a token bucket rate limiter is better than a fixed window, step by step, and compare and analyze the trade-offs for an API endpoint.",
+    "status": 200,
+    "totalMs": 4826,
+    "routedModel": "qwen2.5-0.5b-instruct-smart",
+    "cache": "MISS",
+    "usage": {
+      "completion_tokens": 96,
+      "prompt_tokens": 61,
+      "total_tokens": 157,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      }
+    },
+    "gateway": {
+      "request_id": "req_72c86e99a8cecd4f",
+      "cache": "miss",
+      "requested_model": "auto",
+      "routed_model": "qwen2.5-0.5b-instruct-smart",
+      "routing_tier": "smart",
+      "routing_score": 4,
+      "routing_signals": [
+        "code_keywords",
+        "reasoning_keywords"
+      ],
+      "fallback_used": false,
+      "cost_usd": 0.0011125
+    },
+    "contentExcerpt": "A token bucket rate limiter is a type of rate limiter that uses a token bucket to manage the rate of incoming requests to an API endpoint. The token bucket is a data structure that stores a fixed number of tokens (a unit of measurement for the rate of incoming requests) and a variable number of buck"
+  },
+  "analyticsTotals": {
+    "requests": 4,
+    "successful": 4,
+    "errors": 0,
+    "totalCostUsd": 0.001172,
+    "cacheHitRate": 0.25,
+    "cacheHits": 1,
+    "avgTtftMs": 1287,
+    "avgTokensPerSec": 20.8,
+    "promptTokens": 181,
+    "completionTokens": 226,
+    "seedRequests": 0
+  },
+  "analyticsCache": {
+    "hits": 1,
+    "misses": 3,
+    "stores": 3,
+    "entries": 3,
+    "threshold": 0.85,
+    "enabled": true
+  },
+  "passed": 20,
+  "failed": 0
+}

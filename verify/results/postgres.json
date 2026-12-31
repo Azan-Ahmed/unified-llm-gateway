@@ -1,0 +1,116 @@
+{
+  "ranAt": "2026-12-31T04:59:00.441Z",
+  "checks": [
+    {
+      "name": "real Postgres server responding",
+      "ok": true,
+      "detail": "PostgreSQL 19.0"
+    },
+    {
+      "name": "db/schema.sql applies (twice — idempotent)",
+      "ok": true,
+      "detail": "cache_entries, request_log, virtual_keys"
+    },
+    {
+      "name": "key lookup by SHA-256 hash (plaintext never stored)",
+      "ok": true
+    },
+    {
+      "name": "request_log inserts + totals aggregation",
+      "ok": true,
+      "detail": "{\"requests\":5,\"successful\":4,\"total_cost_usd\":0.00119395,\"cache_hits\":1,\"avg_ttft_ms\":421,\"prompt_tokens\":226,\"completion_tokens\":232}"
+    },
+    {
+      "name": "cost-by-key and cost-by-project aggregations",
+      "ok": true,
+      "detail": "byKey=[{\"key_name\":\"web-app\",\"requests\":3,\"cost_usd\":0.00115195},{\"key_name\":\"batch-job\",\"requests\":2,\"cost_usd\":0.000042}] byProject=[{\"project\":\"support-bot\",\"requests\":1,\"cost_usd\":0.00112},{\"project\":\"nightly\",\"requests\":2,\"cost_usd\":0.000042},{\"project\":\"checkout\",\"requests\":2,\"cost_usd\":0.00003195}]"
+    },
+    {
+      "name": "spend accrual UPDATE + limit check",
+      "ok": true,
+      "detail": "spent $0.00115195 of $1.00, blocked=false"
+    },
+    {
+      "name": "cosine nearest-neighbour in plain SQL finds the near-duplicate (model-namespaced)",
+      "ok": true,
+      "detail": "similarity 0.9997"
+    },
+    {
+      "name": "pgvector attempt recorded with exact blocker",
+      "ok": true,
+      "detail": "[0A000] extension \"vector\" is not available"
+    },
+    {
+      "name": "analytics query latency measured",
+      "ok": true,
+      "detail": "avg 0.1ms (5-row table — shape check, not a benchmark)"
+    }
+  ],
+  "rootTraverseFix": "added o+x/o+r along binary path so the postgres system user can exec initdb (root container)",
+  "initialiseMs": 12982,
+  "startMs": 105,
+  "postgresVersion": "PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "tables": [
+    "cache_entries",
+    "request_log",
+    "virtual_keys"
+  ],
+  "totals": {
+    "requests": 5,
+    "successful": 4,
+    "total_cost_usd": 0.00119395,
+    "cache_hits": 1,
+    "avg_ttft_ms": 421,
+    "prompt_tokens": 226,
+    "completion_tokens": 232
+  },
+  "byKey": [
+    {
+      "key_name": "web-app",
+      "requests": 3,
+      "cost_usd": 0.00115195
+    },
+    {
+      "key_name": "batch-job",
+      "requests": 2,
+      "cost_usd": 0.000042
+    }
+  ],
+  "byProject": [
+    {
+      "project": "support-bot",
+      "requests": 1,
+      "cost_usd": 0.00112
+    },
+    {
+      "project": "nightly",
+      "requests": 2,
+      "cost_usd": 0.000042
+    },
+    {
+      "project": "checkout",
+      "requests": 2,
+      "cost_usd": 0.00003195
+    }
+  ],
+  "spend": {
+    "accruedUsd": 0.00115195,
+    "blockedAtLimit": false
+  },
+  "cacheNearest": {
+    "prompt": "what is a token bucket",
+    "similarity": 0.9997
+  },
+  "pgvectorAvailable": [],
+  "pgvector": {
+    "installed": false,
+    "errorCode": "0A000",
+    "error": "extension \"vector\" is not available"
+  },
+  "analyticsQueryMs": {
+    "avg": 0.1,
+    "p95": 0.23
+  },
+  "passed": 9,
+  "failed": 0
+}
